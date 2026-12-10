@@ -131,7 +131,15 @@ const T = {
 };
 const orig = new Map();
 document.querySelectorAll("[data-i18n]").forEach(el => orig.set(el, el.innerHTML));
+let intlFonts = false;
+const loadIntlFonts = () => {
+  if (intlFonts) return; intlFonts = true;
+  const k = document.createElement("link"); k.rel = "stylesheet";
+  k.href = "https://fonts.googleapis.com/css2?family=Noto+Sans+Gurmukhi:wght@400;500&family=Noto+Nastaliq+Urdu:wght@400;500&display=swap";
+  document.head.appendChild(k);
+};
 const setLang = l => {
+  if (l !== "en") loadIntlFonts();
   document.documentElement.lang = l === "en" ? "en-CA" : l;
   document.documentElement.dir = l === "ur" ? "rtl" : "ltr";
   orig.forEach((html, el) => { const v = T[l]?.[el.dataset.i18n]; el.innerHTML = v ?? html; });
