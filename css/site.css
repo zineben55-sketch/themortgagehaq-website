@@ -354,3 +354,16 @@ footer{padding:72px 0 0;overflow:hidden}
 .logo .lt{display:flex;flex-direction:column;line-height:1.1}
 .logo .tag{font-family:var(--serif);font-style:italic;font-weight:400;font-size:14px;letter-spacing:0;color:var(--mute);margin-top:2px}
 @media(max-width:520px){.logo .tag{display:none}}
+
+/* client messages */
+.qnav{display:flex;gap:8px;justify-content:flex-end;margin:-8px 0 14px}
+.qbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:18px;color:var(--ink)}
+.qbtn:hover{background:var(--lime);border-color:var(--lime)}
+.qrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(300px,calc((100% - 36px)/3));gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.qcard{margin:0;scroll-snap-align:start;background:var(--mist);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+.qcard:nth-child(3n+2){background:#fff;border:1px solid var(--line)}
+.qcard blockquote{margin:0;font-size:16px;line-height:1.6;color:var(--ink2)}
+.qcard figcaption{display:grid;gap:2px;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent);padding-top:14px}
+.qcard figcaption b{font-weight:500;color:var(--ink)}
+.qcard figcaption span{font-size:13.5px;color:var(--mute)}
+@media(max-width:760px){.qrow{grid-auto-columns:86%}}
