@@ -371,3 +371,29 @@ footer{padding:72px 0 0;overflow:hidden}
 
 /* Punjabi/Urdu: no Latin serif italics on translated words */
 html:lang(pa) [data-i18n] em,html:lang(ur) [data-i18n] em{font-family:inherit;font-style:normal;color:inherit}
+
+/* WhatsApp button */
+.wa{position:fixed;right:18px;bottom:18px;z-index:60;display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 18px 0 14px;border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font:500 15px var(--sans);border:1px solid var(--line);box-shadow:0 10px 30px -12px rgba(15,20,25,.35);transition:transform .3s var(--ease),box-shadow .3s}
+.wa svg{width:24px;height:24px;color:#25d366}
+.wa:hover{transform:translateY(-2px);box-shadow:0 16px 36px -14px rgba(15,20,25,.45)}
+@media(max-width:620px){.wa{width:54px;height:54px;padding:0;justify-content:center;right:14px;bottom:14px}.wa span{display:none}.wa svg{width:28px;height:28px}}
+@media print{.wa{display:none}}
+
+/* what to expect */
+.exp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.exp .panel{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.exp h3{font-size:clamp(20px,1.8vw,24px)}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:10px;color:var(--ink2);font-size:15.5px}
+.ticks li{position:relative;padding-left:26px}
+.ticks li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:8px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg) scale(.8)}
+@media(max-width:900px){.exp{grid-template-columns:minmax(0,1fr)}}
+
+/* checklist */
+.clgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 40px}
+.cl{border-top:1px solid var(--line);padding-top:18px;break-inside:avoid}
+.cl h2{font-size:22px;margin-bottom:10px}
+.cl ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cl label{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;color:var(--ink2);cursor:pointer}
+.cl input{width:18px;height:18px;margin-top:2px;accent-color:var(--ink);flex:none}
+@media(max-width:760px){.clgrid{grid-template-columns:minmax(0,1fr)}}
+@media print{header.nav,footer,.wa,.phero .btn{display:none!important}.phero{padding:0 0 12px}.band{padding:0}.clgrid{gap:10px 30px}body{font-size:12px}}

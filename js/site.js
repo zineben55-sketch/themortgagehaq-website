@@ -8,7 +8,8 @@ const SITE = {
   bookingURL: "https://script.google.com/macros/s/AKfycbxtlnwyrughuI1GmvX3qrQrPqkylosq3EfTdsQ5T79v2fxnLTW9JCdNrpoTW3kjJ4aH/exec", // Google Apps Script web app (booking requests)
   licence: "Shawn Haq, Mortgage Agent Level 1, FSRA licence M26002483",
   brokerage: "Brokerage: Mortgage Architects, FSRA licence 12728",
-  city: "Toronto, Ontario"
+  city: "Toronto, Ontario",
+  whatsapp: "14162626863"             // WhatsApp number, digits only with country code
 };
 window.SITE = SITE;
 
@@ -28,6 +29,7 @@ const page = document.body.dataset.page || "home";
 const nav = [
   ["personal.html","Personal","nav.personal"],
   ["tools.html","Tools","nav.tools"],
+  ["guides.html","Guides","nav.guides"],
   ["about.html","About","nav.about"],
   ["contact.html","Contact","nav.contact"]
 ];
@@ -72,6 +74,10 @@ footer.innerHTML = `<div class="wrap">
       <li><a href="personal.html#purchase">Home purchase</a></li><li><a href="personal.html#renewal">Renewal and switch</a></li>
       <li><a href="personal.html#refinance">Refinance</a></li><li><a href="personal.html#equity">Home equity line</a></li>
       <li><a href="personal.html#newcomers">New to Canada</a></li><li><a href="personal.html#self">Self-employed</a></li></ul></div>
+    <div><h4>Guides</h4><ul>
+      <li><a href="guides.html#first-time">First-time buyers</a></li><li><a href="guides.html#newcomers">New to Canada</a></li>
+      <li><a href="guides.html#self-employed">Self-employed</a></li><li><a href="guides.html#renewals">Renewals</a></li>
+      <li><a href="guides.html#renewals">Renewal reminder</a></li></ul></div>
     <div><h4>Contact</h4><ul>
       <li class="num">${SITE.phone}</li><li style="overflow-wrap:anywhere">${SITE.email}</li><li>${SITE.city}</li>
       <li><a href="tools.html">Mortgage calculators</a></li><li><a href="about.html#faq">Questions</a></li></ul></div>
@@ -87,10 +93,21 @@ footer.innerHTML = `<div class="wrap">
 </div>`;
 document.body.append(footer);
 
+/* ---------- WhatsApp button ---------- */
+if (SITE.whatsapp) {
+  const wa = document.createElement("a");
+  wa.className = "wa";
+  wa.href = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Hi Shawn, I found you on themortgagehaq.ca and have a question about a mortgage.")}`;
+  wa.target = "_blank"; wa.rel = "noopener";
+  wa.setAttribute("aria-label", "Message us on WhatsApp");
+  wa.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>WhatsApp</span>';
+  document.body.append(wa);
+}
+
 /* ---------- language ---------- */
 const T = {
   pa: {
-    "nav.personal":"ਨਿੱਜੀ","nav.tools":"ਕੈਲਕੁਲੇਟਰ","nav.about":"ਸਾਡੇ ਬਾਰੇ","nav.contact":"ਸੰਪਰਕ",
+    "nav.personal":"ਨਿੱਜੀ","nav.tools":"ਕੈਲਕੁਲੇਟਰ","nav.guides":"ਗਾਈਡਾਂ","nav.about":"ਸਾਡੇ ਬਾਰੇ","nav.contact":"ਸੰਪਰਕ",
     "cta.book":"ਸਲਾਹ-ਮਸ਼ਵਰਾ ਬੁੱਕ ਕਰੋ","cta.afford":"ਦੇਖੋ ਤੁਸੀਂ ਕਿੰਨਾ ਖ਼ਰੀਦ ਸਕਦੇ ਹੋ",
     "hero.title":"ਉਸ ਜ਼ਿੰਦਗੀ ਲਈ ਫਾਇਨੈਂਸਿੰਗ ਜੋ ਤੁਸੀਂ <em>ਬਣਾ</em> ਰਹੇ ਹੋ।",
     "hero.lede":"ਟੋਰਾਂਟੋ ਅਤੇ GTA ਵਿੱਚ ਘਰਾਂ ਦੇ ਮੌਰਗੇਜ। ਇੱਕ ਸਲਾਹਕਾਰ, ਕਰਜ਼ਾ ਦੇਣ ਵਾਲਿਆਂ ਦਾ ਵੱਡਾ ਨੈੱਟਵਰਕ, ਅਤੇ ਤੁਹਾਡੀ ਸਥਿਤੀ ਮੁਤਾਬਕ ਬਣੀ ਯੋਜਨਾ।",
@@ -101,7 +118,7 @@ const T = {
     "note":"ਮੁੱਖ ਹਿੱਸੇ ਪੰਜਾਬੀ ਵਿੱਚ ਹਨ। ਤੁਹਾਡੀ ਪੂਰੀ ਮੀਟਿੰਗ ਪੰਜਾਬੀ ਵਿੱਚ ਹੋ ਸਕਦੀ ਹੈ।"
   },
   ur: {
-    "nav.personal":"ذاتی","nav.tools":"کیلکولیٹر","nav.about":"ہمارے بارے میں","nav.contact":"رابطہ",
+    "nav.personal":"ذاتی","nav.tools":"کیلکولیٹر","nav.guides":"رہنمائی","nav.about":"ہمارے بارے میں","nav.contact":"رابطہ",
     "cta.book":"مشاورت بُک کریں","cta.afford":"دیکھیں آپ کتنا خرید سکتے ہیں",
     "hero.title":"اُس زندگی کے لیے فنانسنگ جو آپ <em>بنا</em> رہے ہیں۔",
     "hero.lede":"ٹورنٹو اور GTA میں گھر کے مارگیج۔ ایک مشیر، قرض دہندگان کا وسیع نیٹ ورک، اور آپ کی صورتحال کے مطابق بنایا گیا منصوبہ۔",
