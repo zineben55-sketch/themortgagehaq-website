@@ -354,7 +354,7 @@ footer{padding:72px 0 0;overflow:hidden}
 .slogan{font-family:var(--serif);font-style:italic;font-size:22px;margin-top:10px;letter-spacing:-.01em}
 .logo .lt{display:flex;flex-direction:column;line-height:1.1}
 .logo .tag{font-family:var(--serif);font-style:italic;font-weight:400;font-size:14px;letter-spacing:0;color:var(--mute);margin-top:2px}
-@media(max-width:520px){.logo .tag{display:none}}
+@media(max-width:520px){.logo .tag{font-size:12px;margin-top:0}}
 
 /* client messages */
 .qnav{display:flex;gap:8px;justify-content:flex-end;margin:-8px 0 14px}
