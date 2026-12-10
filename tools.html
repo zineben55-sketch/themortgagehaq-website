@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mortgage Calculators · The Mortgage Haq</title>
+<meta name="claude:search" content="Six Canadian mortgage calculators for Ontario home buyers: payment with balance chart, affordability with stress test, Ontario and Toronto land transfer tax, CMHC insurance, closing costs and renewal savings.">
+<meta name="description" content="Free Ontario mortgage calculators: payment, affordability, Toronto land transfer tax, CMHC insurance, closing costs and renewal savings.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Gurmukhi:wght@400;500&family=Noto+Nastaliq+Urdu:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="tools">
+<main>
+<section class="phero" style="padding-bottom:24px"><div class="wrap">
+  <div class="grid">
+    <div><div class="kicker">Tools</div><h1>Run the <em>numbers.</em></h1></div>
+    <p class="lede">Calculators built for Ontario, using current CMHC premiums, Toronto's 2026 land transfer tax rates and the federal stress test.</p>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:8px"><div class="wrap">
+  <div class="tabs" role="tablist" aria-label="Calculators">
+    <button role="tab" id="t-payment" aria-controls="payment" aria-selected="true">Payment</button>
+    <button role="tab" id="t-afford" aria-controls="afford" aria-selected="false">Affordability</button>
+    <button role="tab" id="t-ltt" aria-controls="ltt" aria-selected="false">Land transfer tax</button>
+    <button role="tab" id="t-cmhc" aria-controls="cmhc" aria-selected="false">CMHC insurance</button>
+    <button role="tab" id="t-closing" aria-controls="closing" aria-selected="false">Closing costs</button>
+    <button role="tab" id="t-renew" aria-controls="renew" aria-selected="false">Renewal savings</button>
+  </div>
+  <div class="tool" role="tabpanel" id="payment" aria-labelledby="t-payment"><h2>Mortgage payment</h2><p class="lede">Your payment at any frequency, how insurance changes it, and how fast your balance falls.</p><div data-calc="payment"></div></div>
+  <div class="tool" role="tabpanel" id="afford" aria-labelledby="t-afford" hidden><h2>Affordability</h2><p class="lede">The most you could likely borrow, tested at the federal qualifying rate.</p><div data-calc="afford"></div></div>
+  <div class="tool" role="tabpanel" id="ltt" aria-labelledby="t-ltt" hidden><h2>Land transfer tax</h2><p class="lede">Ontario and Toronto taxes, with first-time buyer rebates applied.</p><div data-calc="ltt"></div></div>
+  <div class="tool" role="tabpanel" id="cmhc" aria-labelledby="t-cmhc" hidden><h2>CMHC mortgage insurance</h2><p class="lede">Required with less than 20% down. See the premium and what it adds to your mortgage.</p><div data-calc="cmhc"></div></div>
+  <div class="tool" role="tabpanel" id="closing" aria-labelledby="t-closing" hidden><h2>Closing costs</h2><p class="lede">The cash you'll need on closing day beyond your down payment. Plan for about 1.5% to 4% of the price.</p><div data-calc="closing"></div></div>
+  <div class="tool" role="tabpanel" id="renew" aria-labelledby="t-renew" hidden><h2>Renewal savings</h2><p class="lede">Compare your renewal offer with a better rate, including any switch costs.</p><div data-calc="renew"></div></div>
+  <p class="small" style="margin-top:22px;max-width:80ch">Results are estimates for information only, not an approval or offer. Sample rates are shown; your actual rate depends on the lender, your credit and the property. Rules checked December 2026.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="cta"><div class="orb" aria-hidden="true"></div>
+    <div><h2>Numbers look good? Let's make them <em>real.</em></h2><p class="lede" style="color:#c4cfc8;margin-top:18px">We'll confirm what you qualify for and the actual rates available to you this week.</p></div>
+    <div class="act"><a class="btn limeb" href="contact.html#book"><span data-i18n="cta.book">Book a consultation</span><span class="arr" aria-hidden="true" style="background:#0d0f0c;color:#d8f36a">→</span></a></div>
+  </div>
+</div></section>
+</main>
+<script src="js/site.js"></script>
+<script src="js/calc.js"></script>
+<script>
+{
+  const tabs = [...document.querySelectorAll("[role=tab]")];
+  const show = (id, fromClick) => {
+    if (!document.getElementById(id)) id = "payment";
+    tabs.forEach(t => { const on = t.getAttribute("aria-controls") === id; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; document.getElementById(t.getAttribute("aria-controls")).hidden = !on; if (on && fromClick) t.scrollIntoView({block: "nearest", inline: "nearest"}); });
+    window.dispatchEvent(new Event("resize"));
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => { show(t.getAttribute("aria-controls"), true); history.replaceState(null, "", "#" + t.getAttribute("aria-controls")); });
+    t.addEventListener("keydown", e => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); n.click(); } });
+  });
+  show(location.hash.slice(1) || "payment");
+  addEventListener("hashchange", () => show(location.hash.slice(1)));
+}
+</script>
+</body>
+</html>

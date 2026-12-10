@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal Mortgages · The Mortgage Haq</title>
+<meta name="claude:search" content="Residential mortgage services page for a Toronto and GTA broker: home purchase, renewal, refinance, home equity lines, self-employed, newcomer, private and investment property mortgages. Includes an affordability calculator, a documents checklist and questions.">
+<meta name="description" content="Residential mortgages in Toronto and the GTA: purchase, renewal, refinance, HELOC, self-employed, new to Canada, private and alternative lending.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Gurmukhi:wght@400;500&family=Noto+Nastaliq+Urdu:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="personal">
+<main>
+<section class="phero"><div class="wrap">
+  <div class="grid">
+    <div><div class="kicker reveal-in">Personal mortgages</div><h1 class="reveal-in d1">A mortgage that fits your <em>real</em> life.</h1></div>
+    <div class="reveal-in d2"><p class="lede">Salaried, self-employed, new to Canada or starting over: we compare banks, credit unions and alternative lenders to find terms that work for you.</p><a class="btn" href="contact.html#book">Book a consultation<span class="arr" aria-hidden="true">→</span></a></div>
+  </div>
+  <div class="banner reveal-in d3" style="margin-top:clamp(32px,5vw,56px)" data-photo="family" data-eager data-alt="A couple sitting on the steps of their new home"><svg data-sky data-tower="900" aria-hidden="true"></svg></div>
+</div></section>
+
+<section class="band" style="padding-top:clamp(24px,4vw,48px)"><div class="wrap">
+  <div class="shead rv"><h2>How we can <em>help.</em></h2><p>Every file starts with a conversation. These are the situations we see most across Toronto, Peel, York, Durham and Halton.</p></div>
+  <div class="dlist" id="list"></div>
+</div></section>
+
+<section class="band mist"><div class="wrap">
+  <div class="shead rv"><h2>How much home can you <em>afford?</em></h2><p>Based on the federal stress test and standard lender ratios. A conversation often finds more room than a calculator can.</p></div>
+  <div class="rv" data-calc="afford"></div>
+</div></section>
+
+<section class="band"><div class="wrap who">
+  <div class="rv"><div class="kicker">Be ready</div><h2>What you'll usually <em>need.</em></h2><p class="lede" style="margin-top:16px">Not everything applies to everyone. We'll send you a short, personal list after the first call.</p></div>
+  <div class="qlist rv">
+    <div class="q"><div><h3>Photo ID</h3><p>Government-issued, for everyone on the application.</p></div><span class="tag">All</span></div>
+    <div class="q"><div><h3>Proof of income</h3><p>Job letter and recent pay stub, or two years of tax assessments if self-employed.</p></div><span class="tag">All</span></div>
+    <div class="q"><div><h3>Down payment history</h3><p>90 days of statements showing where your down payment is coming from.</p></div><span class="tag">Purchase</span></div>
+    <div class="q"><div><h3>Mortgage statement</h3><p>Your current balance, rate and maturity date.</p></div><span class="tag">Renewal</span></div>
+    <div class="q"><div><h3>Immigration documents</h3><p>PR card or work permit, if you're new to Canada.</p></div><span class="tag">Newcomers</span></div>
+  </div>
+</div></section>
+
+<section class="band mist"><div class="wrap who">
+  <div class="rv"><h2>Common <em>questions.</em></h2></div>
+  <div class="faq rv">
+    <details open><summary>How much do I need for a down payment?</summary><p>5% of the first $500,000, then 10% of the portion up to $1.5 million. Homes priced at $1.5 million or more need 20%. With less than 20% down, your mortgage needs default insurance, which our <a href="tools.html#cmhc">CMHC calculator</a> estimates.</p></details>
+    <details><summary>What is the stress test?</summary><p>Lenders check that you could still afford payments at the higher of 5.25% or your rate plus 2%. It applies to most mortgages from federally regulated lenders.</p></details>
+    <details><summary>When should I start shopping my renewal?</summary><p>About four to six months before your maturity date. Many lenders will hold a rate for up to 120 days, and switching at renewal is often free.</p></details>
+    <details><summary>Can I get a mortgage if I'm self-employed?</summary><p>Yes. Some lenders use stated income or business bank statements instead of only your taxable income, which helps if you write off a lot of expenses.</p></details>
+    <details><summary>I'm new to Canada. Can I buy a home?</summary><p>Often yes, including on a work permit, with programs designed for limited Canadian credit history. Down payment rules may differ.</p></details>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="cta rv"><div class="orb" aria-hidden="true"></div>
+    <div><h2 data-i18n="cta.title">Let's talk about your <em>plan.</em></h2><p class="lede" style="color:#c4cfc8;margin-top:18px" data-i18n="cta.text">A free 30-minute conversation by phone, video or in person. In English, Punjabi or Urdu.</p></div>
+    <div class="act"><a class="btn limeb" href="contact.html#book"><span data-i18n="cta.book">Book a consultation</span><span class="arr" aria-hidden="true" style="background:#0d0f0c;color:#d8f36a">→</span></a></div>
+  </div>
+</div></section>
+</main>
+<script src="js/site.js"></script>
+<script src="js/calc.js"></script>
+<script>
+{
+  const I = {
+    home: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>', renew: '<path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/>',
+    cash: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>', card: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>', brief: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3"/>',
+    key: '<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/>', bld: '<path d="M4 21V8l6-4v17M10 21V10h10v11"/>'
+  };
+  const L = [
+    ["purchase","home","Home purchase","First home, move-up or pre-construction. We get you pre-approved with a rate hold, so you can shop with confidence.",["Pre-approvals with up to 120-day rate holds","First-time buyer programs and incentives","Condos, townhomes, detached and new builds"]],
+    ["renewal","renew","Renewal and switch","Your renewal letter is rarely the best offer. We compare the market and move your mortgage if it saves you money.",["Start four to six months before maturity","Switches are often free of legal costs","Fixed, variable and hybrid options"]],
+    ["refinance","cash","Refinance","Use your home's equity to consolidate high-interest debt, renovate, or help family with a down payment.",["Borrow up to 80% of your home's value","Lower total monthly payments","Break-even and penalty analysis included"]],
+    ["equity","card","Home equity line of credit","A flexible line secured by your home. Pay interest only on what you use.",["Renovations, investing or education","Combine with a mortgage in one product","Fast access when you need it"]],
+    ["newcomers","globe","New to Canada","Programs for permanent residents and work permit holders with limited Canadian credit.",["International credit and income considered","Options with as little as 5% down","Guidance on what lenders look for"]],
+    ["self","brief","Self-employed","Business owners and contractors who write off expenses deserve lenders who understand it.",["Stated income and bank statement programs","Incorporated or sole proprietor","Two-year history usually preferred"]],
+    ["alt","key","Private and alternative lending","When timing, credit or income is unusual, a short-term solution can bridge the gap to a bank mortgage.",["Bruised credit or recent consumer proposal","Bridge financing between homes","A clear plan back to prime rates"]],
+    ["investor","bld","Rental and multi-unit","Financing for investment condos, basement suites and buildings of up to four units.",["Rental income can count toward qualifying","Portfolio strategy across properties","Purchase-plus-improvements programs"]]
+  ];
+  document.getElementById("list").innerHTML = L.map(([id,i,t,d,b]) => `<article class="ditem rv" id="${id}"><span class="ic"><svg viewBox="0 0 24 24">${I[i]}</svg></span><h3>${t}</h3><p>${d}</p><ul>${b.map(x=>`<li>${x}</li>`).join("")}</ul></article>`).join("");
+}
+</script>
+</body>
+</html>

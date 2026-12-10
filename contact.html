@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a Consultation · The Mortgage Haq</title>
+<meta name="claude:search" content="Booking page for a Toronto mortgage agent. A three-step form: choose what you need, pick a day, time, meeting type and language (English, Punjabi or Urdu), then add contact details.">
+<meta name="description" content="Book a free 30-minute mortgage consultation in Toronto and the GTA, in English, Punjabi or Urdu.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Gurmukhi:wght@400;500&family=Noto+Nastaliq+Urdu:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="contact">
+<main>
+<section class="phero" style="padding-bottom:28px"><div class="wrap">
+  <div class="grid">
+    <div><div class="kicker">Contact</div><h1>Book a free <em>consultation.</em></h1></div>
+    <p class="lede">Thirty minutes, no obligation and no credit check to start. Pick a time that suits you, in the language you prefer.</p>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:8px" id="book"><div class="wrap">
+  <div class="calc book">
+    <div class="panel">
+      <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+      <form id="bf" class="form" novalidate>
+        <div data-step="1" class="form">
+          <h3>What can we help with?</h3>
+          <div class="fld"><label for="need">I'm looking for</label><div class="inp sel"><select id="need"></select></div></div>
+          <div class="two"><div class="fld"><label for="amt">Approximate amount</label><div class="inp"><span>$</span><input id="amt" inputmode="numeric" placeholder="650,000"></div></div>
+          <div class="fld"><label for="when">Timeline</label><div class="inp sel"><select id="when"><option>As soon as possible</option><option>Within 3 months</option><option>3 to 6 months</option><option>Just exploring</option></select></div></div></div>
+          <div><button type="button" class="btn" data-next>Choose a time<span class="arr" aria-hidden="true">→</span></button></div>
+        </div>
+        <div data-step="2" class="form" hidden>
+          <h3>Pick a time</h3>
+          <div class="fld"><div class="calhd"><span class="lab" id="mlabel"></span><span class="calnav"><button type="button" id="mprev" aria-label="Previous month">‹</button><button type="button" id="mnext" aria-label="Next month">›</button></span></div>
+          <div class="cal" id="cal" role="grid" aria-labelledby="mlabel"></div><p class="small" id="dayPicked" style="margin:4px 0 0"></p></div>
+          <div class="fld"><span class="lab">Time (Toronto time), tap one</span><div class="slots" id="slots"></div><p class="err" id="slotErr" role="alert"></p></div>
+          <div class="two">
+            <div class="fld"><span class="lab">Meet by</span><div class="seg" data-name="mode"><button type="button" aria-pressed="true" data-v="Phone">Phone</button><button type="button" aria-pressed="false" data-v="Video">Video</button><button type="button" aria-pressed="false" data-v="In person">In person</button></div></div>
+            <div class="fld"><span class="lab">Language</span><div class="seg" data-name="lang"><button type="button" aria-pressed="true" data-v="English">English</button><button type="button" aria-pressed="false" data-v="Punjabi" lang="pa">ਪੰਜਾਬੀ</button><button type="button" aria-pressed="false" data-v="Urdu" lang="ur">اردو</button></div></div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn ghost" data-back>Back</button><button type="button" class="btn" data-next>Your details<span class="arr" aria-hidden="true">→</span></button></div>
+        </div>
+        <div data-step="3" class="form" hidden>
+          <h3>Your details</h3>
+          <div class="two"><div class="fld"><label for="fn">Full name</label><div class="inp"><input id="fn" autocomplete="name" required></div></div>
+          <div class="fld"><label for="ph">Phone</label><div class="inp"><input id="ph" type="tel" autocomplete="tel" required></div></div></div>
+          <div class="fld"><label for="em">Email</label><div class="inp"><input id="em" type="email" autocomplete="email" required></div></div>
+          <div class="fld"><label for="msg">Anything we should know? (optional)</label><textarea id="msg" placeholder="For example: self-employed for 3 years, renewal in May"></textarea></div>
+          <label class="chk"><input type="checkbox" id="ok" required> I agree to be contacted about my request.</label>
+          <p class="err" id="err" role="alert"></p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn ghost" data-back>Back</button><button type="submit" class="btn">Request this time<span class="arr" aria-hidden="true">→</span></button></div>
+        </div>
+      </form>
+      <div class="ok" id="done" role="status">
+        <span class="chip" style="background:var(--lime);justify-self:start">Request ready</span>
+        <h3 id="donet">Thanks. Your request is ready.</h3>
+        <p class="lede" id="dones"></p>
+        <p class="small" id="prevnote">Preview only: this form isn't connected yet, so nothing was sent. On the live site it will go to the broker's inbox and calendar.</p>
+      </div>
+    </div>
+    <aside class="res">
+      <div><div class="lbl">Call or text</div><div class="huge num tel" style="font-size:clamp(30px,3vw,40px)"></div></div>
+      <div><div class="lbl">Email</div><div class="eml" style="font-size:18px;overflow-wrap:anywhere"></div></div>
+      <dl>
+        <div><dt>Weekdays</dt><dd>9 am to 7 pm</dd></div>
+        <div><dt>Saturday</dt><dd>10 am to 3 pm</dd></div>
+        <div><dt>Serving</dt><dd>Toronto and the GTA</dd></div>
+        <div><dt>Languages</dt><dd>EN · <span lang="pa">ਪੰਜਾਬੀ</span> · <span lang="ur">اردو</span></dd></div>
+      </dl>
+      <p class="note">Sample hours shown until the details are final.</p>
+    </aside>
+  </div>
+</div></section>
+</main>
+<script src="js/site.js"></script>
+<script>
+{
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  document.querySelectorAll(".tel").forEach(e => e.textContent = SITE.phone);
+  document.querySelectorAll(".eml").forEach(e => e.textContent = SITE.email);
+  const needs = {
+    Personal: ["Buying a home","Pre-approval","Renewal or switch","Refinance","Home equity line","Private or alternative mortgage","Rental or investment property"]
+  };
+  const st = {path: "Personal", mode: "Phone", lang: "English", day: null, time: null};
+  const fillNeeds = () => { $("#need").innerHTML = needs[st.path].map(n => `<option>${n}</option>`).join(""); };
+  $$(".seg[data-name]").forEach(g => g.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    g.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); st[g.dataset.name] = b.dataset.v; if (g.dataset.name === "path") fillNeeds();
+  })));
+  fillNeeds();
+  // month calendar: Monday to Saturday, from tomorrow up to 60 days ahead
+  const today = new Date(); today.setHours(12, 0, 0, 0);
+  const first = new Date(today); first.setDate(today.getDate() + 1); if (first.getDay() === 0) first.setDate(first.getDate() + 1);
+  const last = new Date(today); last.setDate(today.getDate() + 60);
+  const same = (a, b) => a && b && a.toDateString() === b.toDateString();
+  const ok = x => x >= first && x <= last && x.getDay() !== 0;
+  let view = new Date(first.getFullYear(), first.getMonth(), 1, 12);
+  // every 30 minutes: weekdays 9:30 am to 6:00 pm, Saturday 10:00 am to 2:00 pm
+  const halfHours = (from, to) => { const out = []; for (let m = from; m <= to; m += 30) { const h = Math.floor(m / 60), mm = m % 60; out.push(`${h % 12 || 12}:${String(mm).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`); } return out; };
+  const slotsFor = x => x.getDay() === 6 ? halfHours(600, 840) : halfHours(570, 1080);
+  const drawCal = () => {
+    $("#mlabel").textContent = view.toLocaleDateString("en-CA", {month: "long", year: "numeric"});
+    const y = view.getFullYear(), m = view.getMonth(), lead = (new Date(y, m, 1).getDay() + 6) % 7, n = new Date(y, m + 1, 0).getDate();
+    let h = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(w => `<span class="wd">${w}</span>`).join("") + "<span></span>".repeat(lead);
+    for (let k = 1; k <= n; k++) { const x = new Date(y, m, k, 12); h += `<button type="button" data-d="${k}" ${ok(x) ? "" : "disabled"} aria-pressed="${same(x, st.day)}">${k}</button>`; }
+    $("#cal").innerHTML = h;
+    $("#mprev").disabled = new Date(y, m, 0, 12) < first;
+    $("#mnext").disabled = new Date(y, m + 1, 1, 12) > last;
+    $$("#cal button").forEach(b => b.addEventListener("click", () => pickDay(new Date(y, m, +b.dataset.d, 12))));
+  };
+  const pickDay = x => { st.day = x; st.time = null; drawCal();
+    $("#dayPicked").textContent = x.toLocaleDateString("en-CA", {weekday: "long", month: "long", day: "numeric"});
+    $("#slots").innerHTML = slotsFor(x).map(t => `<button type="button" aria-pressed="false">${t}</button>`).join("");
+    $$("#slots button").forEach(b => b.addEventListener("click", () => { st.time = b.textContent; $("#slotErr").textContent = ""; $$("#slots button").forEach(z => z.setAttribute("aria-pressed", z === b)); })); };
+  $("#mprev").addEventListener("click", () => { view = new Date(view.getFullYear(), view.getMonth() - 1, 1, 12); drawCal(); });
+  $("#mnext").addEventListener("click", () => { view = new Date(view.getFullYear(), view.getMonth() + 1, 1, 12); drawCal(); });
+  pickDay(new Date(first));
+  let step = 1;
+  const go = n => { step = n; $$("[data-step]").forEach(s => s.hidden = +s.dataset.step !== n); $$(".steps i").forEach((b, i) => b.classList.toggle("on", i < n)); $("#bf [data-step='" + n + "'] h3").focus?.(); };
+  $$("[data-next]").forEach(b => b.addEventListener("click", () => {
+    if (step === 2 && !st.time) { $("#slotErr").textContent = "Please pick a time first."; return; }
+    $("#slotErr").textContent = "";
+    go(step + 1);
+  }));
+  $$("[data-back]").forEach(b => b.addEventListener("click", () => go(step - 1)));
+  $("#bf").addEventListener("submit", e => {
+    e.preventDefault();
+    const miss = [["#fn","your name"],["#ph","a phone number"],["#em","an email"]].filter(([s]) => !$(s).value.trim()).map(x => x[1]);
+    if (miss.length) { $("#err").textContent = "Please add " + miss.join(", ") + "."; return; }
+    if (!/^\S+@\S+\.\S+$/.test($("#em").value)) { $("#err").textContent = "That email doesn't look right."; return; }
+    if (!$("#ok").checked) { $("#err").textContent = "Please tick the box so we can contact you."; return; }
+    $("#err").textContent = "";
+    if (SITE.bookingURL) {
+      const iso = `${st.day.getFullYear()}-${String(st.day.getMonth() + 1).padStart(2, "0")}-${String(st.day.getDate()).padStart(2, "0")}`;
+      fetch(SITE.bookingURL, {method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify({
+        name: $("#fn").value.trim(), phone: $("#ph").value.trim(), email: $("#em").value.trim(), date: iso, time: st.time,
+        mode: st.mode, lang: st.lang, need: $("#need").value, amount: $("#amt").value, when: $("#when").value, notes: $("#msg").value, website: ""
+      })}).catch(() => {});
+    }
+    if (SITE.bookingURL) $("#prevnote").hidden = true;
+    $("#bf").hidden = true; document.querySelector(".steps").hidden = true; $("#done").classList.add("show");
+    $("#donet").textContent = `Thanks, ${$("#fn").value.trim().split(" ")[0]}.`;
+    $("#dones").textContent = `${st.mode} consultation in ${st.lang} on ${st.day.toLocaleDateString("en-CA", {weekday: "long", month: "long", day: "numeric"})} at ${st.time}, about ${$("#need").value.toLowerCase()}.`;
+  });
+}
+</script>
+</body>
+</html>
