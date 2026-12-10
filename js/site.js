@@ -77,13 +77,14 @@ footer.innerHTML = `<div class="wrap">
     <div><h4>Guides</h4><ul>
       <li><a href="guides.html#first-time">First-time buyers</a></li><li><a href="guides.html#newcomers">New to Canada</a></li>
       <li><a href="guides.html#self-employed">Self-employed</a></li><li><a href="guides.html#renewals">Renewals</a></li>
-      <li><a href="guides.html#renewals">Renewal reminder</a></li></ul></div>
+      <li><a href="guides.html#renewals">Renewal reminder</a></li><li><a href="articles.html">Articles</a></li></ul></div>
     <div><h4>Contact</h4><ul>
       <li class="num">${SITE.phone}</li><li style="overflow-wrap:anywhere">${SITE.email}</li><li>${SITE.city}</li>
       <li><a href="tools.html">Mortgage calculators</a></li><li><a href="about.html#faq">Questions</a></li></ul></div>
   </div>
   <div class="legal">
-    <span>Serving ${areas.join(", ")}.</span>
+    <span>Serving ${areas.map(a => ({Brampton:"brampton.html",Mississauga:"mississauga.html",Milton:"milton.html"})[a] ? `<a href="${({Brampton:"brampton.html",Mississauga:"mississauga.html",Milton:"milton.html"})[a]}">${a}</a>` : a).join(", ")}.</span>
+    <span><a href="privacy.html">Privacy policy</a></span>
   </div>
   <div class="legal" style="border-top:1px solid var(--line)">
     <span>© ${new Date().getFullYear()} ${SITE.name}. ${SITE.licence}. ${SITE.brokerage}. Licensed by the Financial Services Regulatory Authority of Ontario (FSRA).</span>
