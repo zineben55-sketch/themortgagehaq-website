@@ -102,7 +102,7 @@ const mountPayment = (el, compact) => {
       <line x1="${m.l}" x2="${W - m.r}" y1="${H - m.b}" y2="${H - m.b}" stroke="rgba(255,255,255,.18)"/>
       <path d="${line}L${x(yrs)},${H - m.b}L${m.l},${H - m.b}Z" fill="url(#gb)"/>
       <path d="${line}" fill="none" stroke="#d8f36a" stroke-width="2.5" stroke-linejoin="round"/>
-      ${half ? `<circle cx="${x(half.y)}" cy="${y(half.b)}" r="5" fill="#12231c" stroke="#d8f36a" stroke-width="2"/><text x="${x(half.y) + 10}" y="${y(half.b) - 10}" fill="#fff" style="font-size:13px">Half paid by year ${Math.round(half.y)}</text>` : ""}
+      ${half ? `<circle cx="${x(half.y)}" cy="${y(half.b)}" r="5" fill="#12231c" stroke="#d8f36a" stroke-width="2"/><text x="${x(half.y) > W - 170 ? x(half.y) - 10 : x(half.y) + 10}" text-anchor="${x(half.y) > W - 170 ? "end" : "start"}" y="${y(half.b) - 10}" fill="#fff" style="font-size:13px">Half paid by year ${Math.round(half.y)}</text>` : ""}
       <g fill="#a6b3aa" style="font-size:12px">${ticks.join("")}</g>`;
   };
   const run = () => {

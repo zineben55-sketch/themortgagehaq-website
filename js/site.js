@@ -90,24 +90,22 @@ document.body.append(footer);
 /* ---------- language ---------- */
 const T = {
   pa: {
-    "nav.personal":"ਨਿੱਜੀ","nav.business":"ਕਾਰੋਬਾਰ","nav.tools":"ਕੈਲਕੁਲੇਟਰ","nav.about":"ਸਾਡੇ ਬਾਰੇ","nav.contact":"ਸੰਪਰਕ",
+    "nav.personal":"ਨਿੱਜੀ","nav.tools":"ਕੈਲਕੁਲੇਟਰ","nav.about":"ਸਾਡੇ ਬਾਰੇ","nav.contact":"ਸੰਪਰਕ",
     "cta.book":"ਸਲਾਹ-ਮਸ਼ਵਰਾ ਬੁੱਕ ਕਰੋ","cta.afford":"ਦੇਖੋ ਤੁਸੀਂ ਕਿੰਨਾ ਖ਼ਰੀਦ ਸਕਦੇ ਹੋ",
-    "hero.title":"ਤੁਹਾਡੇ ਅਗਲੇ ਕਦਮ ਲਈ <em>ਸਹੀ</em> ਫਾਇਨੈਂਸਿੰਗ।",
-    "hero.lede":"ਟੋਰਾਂਟੋ ਅਤੇ GTA ਵਿੱਚ ਘਰਾਂ ਦੇ ਮੌਰਗੇਜ। ਇੱਕ ਬ੍ਰੋਕਰ, ਕਰਜ਼ਾ ਦੇਣ ਵਾਲਿਆਂ ਦਾ ਵੱਡਾ ਨੈੱਟਵਰਕ, ਅਤੇ ਤੁਹਾਡੀ ਸਥਿਤੀ ਮੁਤਾਬਕ ਬਣੀ ਯੋਜਨਾ।",
+    "hero.title":"ਉਸ ਜ਼ਿੰਦਗੀ ਲਈ ਫਾਇਨੈਂਸਿੰਗ ਜੋ ਤੁਸੀਂ <em>ਬਣਾ</em> ਰਹੇ ਹੋ।",
+    "hero.lede":"ਟੋਰਾਂਟੋ ਅਤੇ GTA ਵਿੱਚ ਘਰਾਂ ਦੇ ਮੌਰਗੇਜ। ਇੱਕ ਸਲਾਹਕਾਰ, ਕਰਜ਼ਾ ਦੇਣ ਵਾਲਿਆਂ ਦਾ ਵੱਡਾ ਨੈੱਟਵਰਕ, ਅਤੇ ਤੁਹਾਡੀ ਸਥਿਤੀ ਮੁਤਾਬਕ ਬਣੀ ਯੋਜਨਾ।",
     "langs":"ਅਸੀਂ ਅੰਗਰੇਜ਼ੀ, ਪੰਜਾਬੀ ਅਤੇ ਉਰਦੂ ਬੋਲਦੇ ਹਾਂ",
-    "paths.title":"ਦੋ ਰਸਤੇ। <em>ਇੱਕ</em> ਭਰੋਸੇਯੋਗ ਸਲਾਹਕਾਰ।",
     "cta.title":"ਆਓ ਤੁਹਾਡੀ ਯੋਜਨਾ ਬਾਰੇ <em>ਗੱਲ</em> ਕਰੀਏ।",
     "cta.text":"30 ਮਿੰਟ ਦੀ ਮੁਫ਼ਤ ਗੱਲਬਾਤ, ਫ਼ੋਨ, ਵੀਡੀਓ ਜਾਂ ਮਿਲ ਕੇ। ਪੰਜਾਬੀ, ਉਰਦੂ ਜਾਂ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ।",
     "bank.q":"ਬੈਂਕ ਨੇ ਨਾਂਹ ਕਰ ਦਿੱਤੀ?","bank.a":"ਅਕਸਰ ਅਸੀਂ ਉੱਥੋਂ <em>ਸ਼ੁਰੂ</em> ਕਰਦੇ ਹਾਂ।",
     "note":"ਮੁੱਖ ਹਿੱਸੇ ਪੰਜਾਬੀ ਵਿੱਚ ਹਨ। ਤੁਹਾਡੀ ਪੂਰੀ ਮੀਟਿੰਗ ਪੰਜਾਬੀ ਵਿੱਚ ਹੋ ਸਕਦੀ ਹੈ।"
   },
   ur: {
-    "nav.personal":"ذاتی","nav.business":"کاروبار","nav.tools":"کیلکولیٹر","nav.about":"ہمارے بارے میں","nav.contact":"رابطہ",
+    "nav.personal":"ذاتی","nav.tools":"کیلکولیٹر","nav.about":"ہمارے بارے میں","nav.contact":"رابطہ",
     "cta.book":"مشاورت بُک کریں","cta.afford":"دیکھیں آپ کتنا خرید سکتے ہیں",
-    "hero.title":"آپ کے اگلے قدم کے لیے <em>صحیح</em> فنانسنگ۔",
-    "hero.lede":"ٹورنٹو اور GTA میں گھر کے مارگیج۔ ایک بروکر، قرض دہندگان کا وسیع نیٹ ورک، اور آپ کی صورتحال کے مطابق بنایا گیا منصوبہ۔",
+    "hero.title":"اُس زندگی کے لیے فنانسنگ جو آپ <em>بنا</em> رہے ہیں۔",
+    "hero.lede":"ٹورنٹو اور GTA میں گھر کے مارگیج۔ ایک مشیر، قرض دہندگان کا وسیع نیٹ ورک، اور آپ کی صورتحال کے مطابق بنایا گیا منصوبہ۔",
     "langs":"ہم انگریزی، پنجابی اور اردو بولتے ہیں",
-    "paths.title":"دو راستے۔ <em>ایک</em> قابلِ اعتماد مشیر۔",
     "cta.title":"آئیے آپ کے منصوبے پر <em>بات</em> کریں۔",
     "cta.text":"30 منٹ کی مفت گفتگو، فون، ویڈیو یا ملاقات میں۔ اردو، پنجابی یا انگریزی میں۔",
     "bank.q":"بینک نے انکار کر دیا؟","bank.a":"اکثر ہم وہیں سے <em>شروع</em> کرتے ہیں۔",
@@ -164,7 +162,7 @@ const skyline = (svg, opts = {}) => {
     return `<g fill="${fill}">${s}</g>` + (w ? `<g fill="#fff6cf">${w}</g>` : "");
   };
   const tx = opts.tower ?? 1120;
-  const tower = `<g fill="#6f8580">
+  const tower = `<g fill="#6f8580"${opts.soft ? ' opacity=".55"' : ""}>
     <path d="M${tx - 14} ${base} L${tx - 5} 250 L${tx + 5} 250 L${tx + 14} ${base}Z"/>
     <rect x="${tx - 3}" y="80" width="6" height="175"/>
     <ellipse cx="${tx}" cy="262" rx="34" ry="16"/><rect x="${tx - 30}" y="262" width="60" height="16" rx="6"/>
@@ -197,7 +195,7 @@ window.skyline = skyline;
 const paintSkies = () => document.querySelectorAll("svg[data-sky]").forEach((s, i) => {
   const narrow = s.clientWidth && s.clientWidth / Math.max(1, s.clientHeight) < .9;
   const ban = !!s.closest(".banner");
-  skyline(s, {seed: 7 + i * 11, tower: narrow ? 800 : (+s.dataset.tower || 1120), base: ban ? 700 : (+s.dataset.base || 640), mid: ban});
+  skyline(s, {seed: 7 + i * 11, soft: narrow, tower: narrow ? 920 : (+s.dataset.tower || 1120), base: ban ? 700 : (+s.dataset.base || 640), mid: ban});
 });
 paintSkies();
 let skyW = innerWidth; addEventListener("resize", () => { if (Math.abs(innerWidth - skyW) > 120) { skyW = innerWidth; paintSkies(); } });

@@ -70,7 +70,8 @@ em,.it{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing
   .links{margin-left:0}
   .nav .btn.bk{display:none}
 }
-@media(max-width:520px){.lang button{padding:7px 8px}.logo span.t{display:none}}
+@media(max-width:520px){.lang button{padding:7px 7px}.logo{gap:8px}.logo span.t{font-size:15px}}
+@media(max-width:374px){.logo span.t{font-size:13.5px}.lang button{padding:6px 5px;font-size:12.5px}}
 
 /* hero */
 .hero{padding:18px 0 0}
@@ -367,3 +368,6 @@ footer{padding:72px 0 0;overflow:hidden}
 .qcard figcaption b{font-weight:500;color:var(--ink)}
 .qcard figcaption span{font-size:13.5px;color:var(--mute)}
 @media(max-width:760px){.qrow{grid-auto-columns:86%}}
+
+/* Punjabi/Urdu: no Latin serif italics on translated words */
+html:lang(pa) [data-i18n] em,html:lang(ur) [data-i18n] em{font-family:inherit;font-style:normal;color:inherit}
