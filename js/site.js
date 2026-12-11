@@ -227,6 +227,16 @@ const paintSkies = () => document.querySelectorAll("svg[data-sky]").forEach((s, 
 paintSkies();
 let skyW = innerWidth; addEventListener("resize", () => { if (Math.abs(innerWidth - skyW) > 120) { skyW = innerWidth; paintSkies(); } });
 
+/* ---------- Google Analytics lead events (no personal details sent) ---------- */
+window.track = (name, params) => { try { if (typeof gtag === "function") gtag("event", name, params || {}); } catch (e) {} };
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
+  const h = a.getAttribute("href") || "";
+  if (h.startsWith("tel:")) track("phone_click", {page: page});
+  else if (h.startsWith("mailto:")) track("email_click", {page: page});
+  else if (/wa\.me\/|whatsapp\.com/.test(h)) track("whatsapp_click", {page: page});
+});
+
 /* ---------- reveal on scroll (content stays visible without JS or with reduced motion) ---------- */
 const motionOK = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (motionOK && "IntersectionObserver" in window) {

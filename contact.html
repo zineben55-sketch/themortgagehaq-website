@@ -196,6 +196,7 @@
         mode: st.mode, lang: st.lang, need: $("#need").value, amount: $("#amt").value, when: $("#when").value, notes: $("#msg").value, website: ""
       })}).catch(() => {});
     }
+    window.track && track("booking_request", {need: $("#need").value, meet_by: st.mode, language: st.lang});
     if (SITE.bookingURL) $("#prevnote").hidden = true;
     $("#bf").hidden = true; document.querySelector(".steps").hidden = true; $("#done").classList.add("show");
     $("#donet").textContent = `Thanks, ${$("#fn").value.trim().split(" ")[0]}.`;

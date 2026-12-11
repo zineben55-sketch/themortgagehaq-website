@@ -122,6 +122,7 @@
     $("rerr").textContent = "";
     if (SITE.bookingURL) fetch(SITE.bookingURL, {method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain;charset=utf-8"},
       body: JSON.stringify({type: "renewal", name, email, phone: $("rp").value.trim(), renewal: month, website: $("rw").value})}).catch(() => {});
+    window.track && track("renewal_reminder_signup");
     const [y, m] = month.split("-").map(Number);
     f.querySelectorAll(".two,.chk,button,.fld").forEach(x => x.hidden = true);
     $("rdone").hidden = false;
