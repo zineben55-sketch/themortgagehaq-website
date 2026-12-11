@@ -68,7 +68,7 @@ footer.innerHTML = `<div class="wrap">
     <div>
       <a class="logo" href="index.html"><span class="mk"><i></i></span>${SITE.name}</a>
       <p class="slogan">Beyond the Rate</p>
-      <p class="small" style="margin-top:16px;max-width:34ch">Residential mortgages for Toronto and the Greater Toronto Area. Consultations in English, Punjabi and Urdu.</p>
+      <p class="small" style="margin-top:16px;max-width:34ch">Residential and commercial mortgages for Toronto and the Greater Toronto Area. Consultations in English, Punjabi and Urdu.</p>
       <a class="btn" href="contact.html#book" style="margin-top:6px"><span data-i18n="cta.book">Book a consultation</span>${arrow}</a>
     </div>
     <div><h4>Personal</h4><ul>
