@@ -290,6 +290,35 @@ const mountBiz = el => {
   wire(el, run); run();
 };
 
-window.CALC = {payment: mountPayment, afford: mountAfford, ltt: mountLTT, cmhc: mountCMHC, closing: mountClosing, renew: mountRenew, biz: mountBiz};
+
+/* ---------- 8. First-time home buyers' tax credit (federal, line 31270) ---------- */
+const mountFTB = el => {
+  el.innerHTML = `<div class="calc"><div class="panel">
+    ${select("fy", "Year you buy", [[2026, "2026"], [2025, "2025"]], 2026)}
+    ${select("fw", "Buying", [["solo", "On my own"], ["two", "With a spouse or common-law partner"]], "solo")}
+    <div id="fsplit" hidden>${field("fs", "Your share of the claim", {suf: "%", v: 50, fmt: false, range: 1, min: 0, max: 100, step: 5})}</div>
+    ${check("fe", "I haven't lived in a home that I (or my spouse or partner) owned this year or in the past 4 years", true)}
+    <p class="small" style="margin-top:14px">You can also qualify if you or a family member you're buying for is eligible for the disability tax credit.</p>
+  </div>
+  <div class="res" aria-live="polite">
+    <div><div class="lbl">Federal tax you could save</div><div class="huge num" id="ftot">$0</div></div>
+    <div class="rows" id="frows"></div>
+    <p class="warn" id="fwarn" hidden></p>
+    <p class="note">Claimed as the home buyers' amount (line 31270) on your tax return for the year you buy. It's a non-refundable credit: it lowers the federal tax you owe, but won't be paid out if you owe less.</p>
+  </div></div>`;
+  const run = () => {
+    const rate = +$("#fy", el).value >= 2026 ? 14 : 14.5, two = $("#fw", el).value === "two", ok = $("#fe", el).checked;
+    $("#fsplit", el).hidden = !two;
+    const share = two ? Math.min(100, Math.max(0, num(el, "fs"))) : 100, base = ok ? 10000 : 0, tot = base * rate / 100;
+    const w = $("#fwarn", el); w.hidden = ok; w.textContent = "To qualify as a first-time buyer, you can't have lived in a home owned by you or your spouse or partner this year or in the past 4 years.";
+    $("#ftot", el).textContent = money(tot);
+    const rows = two ? [["Your claim", tot * share / 100], ["Your spouse or partner's claim", tot * (100 - share) / 100]] : [["Your claim", tot]];
+    $("#frows", el).innerHTML = `<div class="rw"><span>Home buyers' amount</span><span class="num">${money(base)}</span></div><div class="rw"><span>Federal credit rate for ${$("#fy", el).value}</span><span class="num">${pct(rate)}</span></div>` +
+      rows.map(([t, v]) => `<div class="rw"><span>${t}</span><span class="num">${money(v)}</span><div class="b"><i style="width:${tot ? v / tot * 100 : 0}%"></i></div></div>`).join("") + `<div class="rw tot"><span>Total for your household</span><span class="num">${money(tot)}</span></div>`;
+  };
+  wire(el, run); run();
+};
+
+window.CALC = {payment: mountPayment, afford: mountAfford, ltt: mountLTT, cmhc: mountCMHC, closing: mountClosing, renew: mountRenew, biz: mountBiz, ftb: mountFTB};
 document.querySelectorAll("[data-calc]").forEach(e => window.CALC[e.dataset.calc](e, e.hasAttribute("data-compact")));
 }
