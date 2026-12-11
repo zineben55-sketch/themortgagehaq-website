@@ -139,7 +139,7 @@
   document.querySelectorAll(".tel").forEach(e => e.textContent = SITE.phone);
   document.querySelectorAll(".eml").forEach(e => e.textContent = SITE.email);
   const needs = {
-    Personal: ["Buying a home","Pre-approval","Renewal or switch","Refinance","Home equity line","Private or alternative mortgage","Rental or investment property"]
+    Personal: ["Buying a home","Pre-approval","Renewal or switch","Refinance","Home equity line","Private or alternative mortgage","Rental or investment property","Commercial property"]
   };
   const st = {path: "Personal", mode: "Phone", lang: "English", day: null, time: null};
   const fillNeeds = () => { $("#need").innerHTML = needs[st.path].map(n => `<option>${n}</option>`).join(""); };

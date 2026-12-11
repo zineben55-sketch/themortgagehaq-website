@@ -28,6 +28,7 @@ const photoURL = (id, w) => `https://images.unsplash.com/${id}?auto=format&fit=c
 const page = document.body.dataset.page || "home";
 const nav = [
   ["personal.html","Personal","nav.personal"],
+  ["commercial.html","Commercial","nav.commercial"],
   ["tools.html","Tools","nav.tools"],
   ["guides.html","Guides","nav.guides"],
   ["about.html","About","nav.about"],
@@ -73,7 +74,7 @@ footer.innerHTML = `<div class="wrap">
     <div><h4>Personal</h4><ul>
       <li><a href="personal.html#purchase">Home purchase</a></li><li><a href="personal.html#renewal">Renewal and switch</a></li>
       <li><a href="personal.html#refinance">Refinance</a></li><li><a href="personal.html#equity">Home equity line</a></li>
-      <li><a href="personal.html#newcomers">New to Canada</a></li><li><a href="personal.html#self">Self-employed</a></li></ul></div>
+      <li><a href="personal.html#newcomers">New to Canada</a></li><li><a href="personal.html#self">Self-employed</a></li><li><a href="commercial.html">Commercial real estate</a></li></ul></div>
     <div><h4>Guides</h4><ul>
       <li><a href="guides.html#first-time">First-time buyers</a></li><li><a href="guides.html#newcomers">New to Canada</a></li>
       <li><a href="guides.html#self-employed">Self-employed</a></li><li><a href="guides.html#renewals">Renewals</a></li>
