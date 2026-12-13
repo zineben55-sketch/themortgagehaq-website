@@ -175,7 +175,9 @@
   $("#mnext").addEventListener("click", () => { view = new Date(view.getFullYear(), view.getMonth() + 1, 1, 12); drawCal(); });
   pickDay(new Date(first));
   let step = 1;
-  const go = n => { step = n; $$("[data-step]").forEach(s => s.hidden = +s.dataset.step !== n); $$(".steps i").forEach((b, i) => b.classList.toggle("on", i < n)); $("#bf [data-step='" + n + "'] h3").focus?.(); };
+  // bring the top of the form back into view when the step changes (step 2 is tall, step 3 is short)
+  const toForm = () => { const top = document.querySelector(".calc.book").getBoundingClientRect().top + scrollY - 96; if (scrollY > top) scrollTo({top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); };
+  const go = n => { step = n; $$("[data-step]").forEach(s => s.hidden = +s.dataset.step !== n); $$(".steps i").forEach((b, i) => b.classList.toggle("on", i < n)); $("#bf [data-step='" + n + "'] h3").focus?.(); toForm(); };
   $$("[data-next]").forEach(b => b.addEventListener("click", () => {
     if (step === 2 && !st.time) { $("#slotErr").textContent = "Please pick a time first."; return; }
     $("#slotErr").textContent = "";
@@ -198,7 +200,7 @@
     }
     window.track && track("booking_request", {need: $("#need").value, meet_by: st.mode, language: st.lang});
     if (SITE.bookingURL) $("#prevnote").hidden = true;
-    $("#bf").hidden = true; document.querySelector(".steps").hidden = true; $("#done").classList.add("show");
+    $("#bf").hidden = true; document.querySelector(".steps").hidden = true; $("#done").classList.add("show"); toForm();
     $("#donet").textContent = `Thanks, ${$("#fn").value.trim().split(" ")[0]}.`;
     $("#dones").textContent = `${st.mode} consultation in ${st.lang} on ${st.day.toLocaleDateString("en-CA", {weekday: "long", month: "long", day: "numeric"})} at ${st.time}, about ${$("#need").value.toLowerCase()}.`;
   });
