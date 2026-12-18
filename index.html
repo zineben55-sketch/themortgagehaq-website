@@ -40,7 +40,7 @@
    "@id": "https://themortgagehaq.ca/#business",
    "name": "The Mortgage Haq",
    "slogan": "Beyond the Rate",
-   "description": "Residential and commercial mortgages for Toronto and the Greater Toronto Area: home purchase, renewal, refinance, home equity, self-employed, newcomer and commercial real estate mortgages. Consultations in English, Punjabi and Urdu.",
+   "description": "Residential and commercial mortgages for Toronto and the Greater Toronto Area: home purchase, renewal, refinance, home equity, self-employed, newcomer and commercial real estate mortgages. Consultations in English, Punjabi and Urdu. Shawn Haq is a Mortgage Agent Level 1 (FSRA licence M26002483) with the brokerage Mortgage Architects (FSRA licence 12728), regulated by the Financial Services Regulatory Authority of Ontario.",
    "url": "https://themortgagehaq.ca/",
    "logo": "https://themortgagehaq.ca/img/apple-touch-icon.png",
    "image": "https://themortgagehaq.ca/img/og.jpg",
@@ -133,9 +133,10 @@
     "@id": "https://themortgagehaq.ca/#shawn"
    },
    "parentOrganization": {
-    "@type": "Organization",
-    "name": "Mortgage Architects",
-    "identifier": "FSRA licence 12728"
+    "@id": "https://themortgagehaq.ca/#brokerage"
+   },
+   "founder": {
+    "@id": "https://themortgagehaq.ca/#shawn"
    }
   },
   {
@@ -143,17 +144,45 @@
    "@id": "https://themortgagehaq.ca/#shawn",
    "name": "Shawn Haq",
    "jobTitle": "Mortgage Agent Level 1",
-   "identifier": "FSRA licence M26002483",
+   "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "FSRA mortgage agent licence",
+    "value": "M26002483"
+   },
+   "hasCredential": {
+    "@type": "EducationalOccupationalCredential",
+    "name": "Mortgage Agent Level 1 licence",
+    "credentialCategory": "licence",
+    "identifier": "M26002483",
+    "recognizedBy": {
+     "@type": "GovernmentOrganization",
+     "name": "Financial Services Regulatory Authority of Ontario (FSRA)",
+     "alternateName": "FSRA",
+     "url": "https://www.fsrao.ca/"
+    },
+    "url": "https://www.fsrao.ca/licensed-mortgage-brokerages-administrators-mortgage-agents-and-mortgage-brokers"
+   },
+   "affiliation": {
+    "@id": "https://themortgagehaq.ca/#brokerage"
+   },
+   "worksFor": {
+    "@id": "https://themortgagehaq.ca/#business"
+   },
+   "telephone": "+1-416-262-6863",
+   "email": "info@themortgagehaq.ca",
    "image": "https://themortgagehaq.ca/img/shawn.jpg",
    "knowsLanguage": [
     "en",
     "pa",
     "ur"
    ],
-   "worksFor": {
-    "@id": "https://themortgagehaq.ca/#business"
-   },
-   "url": "https://themortgagehaq.ca/about.html"
+   "url": "https://themortgagehaq.ca/about.html",
+   "alternateName": [
+    "Ihtishamul (Shawn) Haq",
+    "Ihtishamul Haq"
+   ],
+   "givenName": "Ihtishamul",
+   "familyName": "Haq"
   },
   {
    "@type": "WebSite",
@@ -163,6 +192,17 @@
    "inLanguage": "en-CA",
    "publisher": {
     "@id": "https://themortgagehaq.ca/#business"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://themortgagehaq.ca/#brokerage",
+   "name": "Mortgage Architects",
+   "legalName": "MA Mortgage Architects Inc.",
+   "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "FSRA brokerage licence",
+    "value": "12728"
    }
   }
  ]

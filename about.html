@@ -31,7 +31,93 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="css/site.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "AboutPage", "url": "https://themortgagehaq.ca/about.html", "mainEntity": {"@type": "Person", "@id": "https://themortgagehaq.ca/#shawn", "name": "Shawn Haq", "jobTitle": "Mortgage Agent Level 1", "identifier": "FSRA licence M26002483", "worksFor": {"@type": "FinancialService", "@id": "https://themortgagehaq.ca/#business", "name": "The Mortgage Haq"}}}</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "AboutPage",
+   "url": "https://themortgagehaq.ca/about.html",
+   "mainEntity": {
+    "@id": "https://themortgagehaq.ca/#shawn"
+   },
+   "about": {
+    "@id": "https://themortgagehaq.ca/#business"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://themortgagehaq.ca/#shawn",
+   "name": "Shawn Haq",
+   "jobTitle": "Mortgage Agent Level 1",
+   "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "FSRA mortgage agent licence",
+    "value": "M26002483"
+   },
+   "hasCredential": {
+    "@type": "EducationalOccupationalCredential",
+    "name": "Mortgage Agent Level 1 licence",
+    "credentialCategory": "licence",
+    "identifier": "M26002483",
+    "recognizedBy": {
+     "@type": "GovernmentOrganization",
+     "name": "Financial Services Regulatory Authority of Ontario (FSRA)",
+     "alternateName": "FSRA",
+     "url": "https://www.fsrao.ca/"
+    },
+    "url": "https://www.fsrao.ca/licensed-mortgage-brokerages-administrators-mortgage-agents-and-mortgage-brokers"
+   },
+   "affiliation": {
+    "@id": "https://themortgagehaq.ca/#brokerage"
+   },
+   "worksFor": {
+    "@id": "https://themortgagehaq.ca/#business"
+   },
+   "telephone": "+1-416-262-6863",
+   "email": "info@themortgagehaq.ca",
+   "image": "https://themortgagehaq.ca/img/shawn.jpg",
+   "knowsLanguage": [
+    "en",
+    "pa",
+    "ur"
+   ],
+   "url": "https://themortgagehaq.ca/about.html",
+   "alternateName": [
+    "Ihtishamul (Shawn) Haq",
+    "Ihtishamul Haq"
+   ],
+   "givenName": "Ihtishamul",
+   "familyName": "Haq"
+  },
+  {
+   "@type": "FinancialService",
+   "@id": "https://themortgagehaq.ca/#business",
+   "name": "The Mortgage Haq",
+   "url": "https://themortgagehaq.ca/",
+   "telephone": "+1-416-262-6863",
+   "email": "info@themortgagehaq.ca",
+   "founder": {
+    "@id": "https://themortgagehaq.ca/#shawn"
+   },
+   "parentOrganization": {
+    "@id": "https://themortgagehaq.ca/#brokerage"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://themortgagehaq.ca/#brokerage",
+   "name": "Mortgage Architects",
+   "legalName": "MA Mortgage Architects Inc.",
+   "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "FSRA brokerage licence",
+    "value": "12728"
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body data-page="about">
 <main>
