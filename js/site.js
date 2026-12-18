@@ -84,7 +84,7 @@ footer.innerHTML = `<div class="wrap">
       <li><a href="tools.html">Mortgage calculators</a></li><li><a href="about.html#faq">Questions</a></li></ul></div>
   </div>
   <div class="legal">
-    <span>Serving ${areas.map(a => ({Brampton:"brampton.html",Mississauga:"mississauga.html",Milton:"milton.html",Oakville:"oakville.html"})[a] ? `<a href="${({Brampton:"brampton.html",Mississauga:"mississauga.html",Milton:"milton.html",Oakville:"oakville.html"})[a]}">${a}</a>` : a).join(", ")}.</span>
+    <span>Serving ${areas.map(a => ({Brampton:"brampton.html",Mississauga:"mississauga.html",Milton:"milton.html",Oakville:"oakville.html",Markham:"markham.html"})[a] ? `<a href="${({Brampton:"brampton.html",Mississauga:"mississauga.html",Milton:"milton.html",Oakville:"oakville.html",Markham:"markham.html"})[a]}">${a}</a>` : a).join(", ")}.</span>
     <span><a href="privacy.html">Privacy policy</a></span>
   </div>
   <div class="legal" style="border-top:1px solid var(--line)">
