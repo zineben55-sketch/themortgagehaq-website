@@ -1,4 +1,4 @@
-/* Shared site behaviour: header, footer, language switch, reveals, skyline art, photos */
+/* Shared site behaviour: header, footer, language switch, reveals, skyline art */
 {
 const SITE = {
   name: "The Mortgage Haq",                // business name: change here and in each page <title>
@@ -12,18 +12,6 @@ const SITE = {
   whatsapp: "14162626863"             // WhatsApp number, digits only with country code
 };
 window.SITE = SITE;
-
-/* Stock photography (Unsplash licence). Loads on the live site; the art underneath shows if a photo can't load. */
-const PHOTOS = {
-  hero: "photo-1517935706615-2717063c2225",
-  home: "photo-1600596542815-ffad4c1539a9",
-  biz: "photo-1531058240690-006c446962d8",
-  family: "photo-1709787627975-9cb37bbeca60",
-  tower: "photo-1621831337128-35676ca30868",
-  lake: "photo-1507992781348-310259076fe0",
-  keys: "photo-1758227365187-016878604d94"
-};
-const photoURL = (id, w) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=78`;
 
 const page = document.body.dataset.page || "home";
 const nav = [
@@ -76,9 +64,9 @@ footer.innerHTML = `<div class="wrap">
       <li><a href="personal.html#refinance">Refinance</a></li><li><a href="personal.html#equity">Home equity line</a></li>
       <li><a href="personal.html#newcomers">New to Canada</a></li><li><a href="personal.html#self">Self-employed</a></li><li><a href="commercial.html">Commercial real estate</a></li></ul></div>
     <div><h4>Guides</h4><ul>
-      <li><a href="guides.html#first-time">First-time buyers</a></li><li><a href="guides.html#newcomers">New to Canada</a></li>
-      <li><a href="guides.html#self-employed">Self-employed</a></li><li><a href="guides.html#renewals">Renewals</a></li>
-      <li><a href="guides.html#renewals">Renewal reminder</a></li><li><a href="articles.html">Articles</a></li></ul></div>
+      <li><a href="first-time-home-buyers.html">First-time buyers</a></li><li><a href="new-to-canada-mortgages.html">New to Canada</a></li>
+      <li><a href="self-employed-mortgages.html">Self-employed</a></li><li><a href="mortgage-renewal.html">Renewals</a></li>
+      <li><a href="mortgage-renewal.html#reminder">Renewal reminder</a></li><li><a href="articles.html">Articles</a></li></ul></div>
     <div><h4>Contact</h4><ul>
       <li class="num"><a href="tel:+1${SITE.phone.replace(/\D/g,"")}">${SITE.phone}</a></li><li style="overflow-wrap:anywhere"><a href="mailto:${SITE.email}">${SITE.email}</a></li><li>${SITE.city}</li>
       <li><a href="tools.html">Mortgage calculators</a></li><li><a href="about.html#faq">Questions</a></li></ul></div>
@@ -153,20 +141,6 @@ const setLang = l => {
 header.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.l)));
 let saved = "en"; try { saved = localStorage.getItem("mh-lang") || "en"; } catch(e) {}
 if (saved !== "en") setLang(saved);
-
-/* ---------- photos with graceful fallback ---------- */
-document.querySelectorAll("[data-photo]").forEach(box => {
-  const id = PHOTOS[box.dataset.photo]; if (!id) return;
-  const img = new Image();
-  img.alt = box.dataset.alt || ""; img.decoding = "async";
-  if (box.dataset.eager === undefined) img.loading = "lazy";
-  img.sizes = box.dataset.sizes || "100vw";
-  img.srcset = [800,1400,2200].map(w => `${photoURL(id,w)} ${w}w`).join(",");
-  img.src = photoURL(id, 1400);
-  img.onload = () => { box.classList.add("ok"); box.querySelector("svg")?.setAttribute("hidden",""); };
-  img.onerror = () => img.remove();
-  box.append(img);
-});
 
 /* ---------- skyline art (hero + banners) ---------- */
 let seed = 7;
