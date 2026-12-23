@@ -80,7 +80,7 @@ footer.innerHTML = `<div class="wrap">
       <li><a href="guides.html#self-employed">Self-employed</a></li><li><a href="guides.html#renewals">Renewals</a></li>
       <li><a href="guides.html#renewals">Renewal reminder</a></li><li><a href="articles.html">Articles</a></li></ul></div>
     <div><h4>Contact</h4><ul>
-      <li class="num">${SITE.phone}</li><li style="overflow-wrap:anywhere">${SITE.email}</li><li>${SITE.city}</li>
+      <li class="num"><a href="tel:+1${SITE.phone.replace(/\D/g,"")}">${SITE.phone}</a></li><li style="overflow-wrap:anywhere"><a href="mailto:${SITE.email}">${SITE.email}</a></li><li>${SITE.city}</li>
       <li><a href="tools.html">Mortgage calculators</a></li><li><a href="about.html#faq">Questions</a></li></ul></div>
   </div>
   <div class="legal">
